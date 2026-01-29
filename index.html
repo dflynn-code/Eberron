@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 3: The Bloody Handshake</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 0.5in;
+            background: #f5f1e8;
+            color: #2c2416;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 3px solid #8b4513;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        h2 {
+            background: #8b4513;
+            color: #f5f1e8;
+            padding: 8px 12px;
+            margin-top: 25px;
+            border-left: 5px solid #5c2e0a;
+        }
+        h3 {
+            color: #8b4513;
+            border-bottom: 2px solid #d4a574;
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+        .session-status {
+            background: #ffe4b5;
+            border: 2px solid #8b4513;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .front-box {
+            background: white;
+            border: 2px solid #8b4513;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            page-break-inside: avoid;
+        }
+        .save-dc {
+            background: #ffebcd;
+            border-left: 4px solid #d2691e;
+            padding: 10px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .narration {
+            font-style: italic;
+            background: #f0e6d2;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 3px solid #8b7355;
+        }
+        .npc-line {
+            color: #8b4513;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        .hidden-solution {
+            background: #e6d9f0;
+            border: 2px solid #6b4c8a;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .barker-horror {
+            background: #2a1a1a;
+            color: #d4a574;
+            border: 3px solid #8b0000;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+        th {
+            background: #8b4513;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        td {
+            border: 1px solid #d4a574;
+            padding: 8px;
+        }
+        tr:nth-child(even) {
+            background: #faf8f3;
+        }
+        .stat-block {
+            background: white;
+            border: 2px solid #8b4513;
+            padding: 15px;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+        .stat-header {
+            background: #8b4513;
+            color: white;
+            padding: 8px;
+            margin: -15px -15px 10px -15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .ability-scores {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .ability {
+            text-align: center;
+            background: #ffe4b5;
+            padding: 5px;
+            border: 1px solid #8b4513;
+        }
+        .warning {
+            background: #ffcccc;
+            border: 2px solid #cc0000;
+            padding: 15px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        ul, ol {
+            margin: 10px 0 10px 20px;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0.25in;
+            }
+            .front-box, .stat-block {
+                border: 1px solid black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Session 3: The Bloody Handshake</h1>
+    
+    <div class="session-status">
+        <h3>Session Status</h3>
+        <p><strong>Party Level:</strong> 3</p>
+        <p><strong>Expected Attendance:</strong> Aegis, Flux, Dolor present. Ark available for brief interlude (5-10 min).</p>
+        <p><strong>Current State:</strong> The party is split across three locations in Sharn.</p>
+        <ul>
+            <li><strong>Ark:</strong> Wounded (reduced HP from Ogre/Bugbear beating), alone in his room at the Gilded Eye</li>
+            <li><strong>Aegis:</strong> Mid-chase with Veyra across Lower Dura rooftops, approaching the Rose of Shae Lias theater</li>
+            <li><strong>Flux & Dolor:</strong> At Morgrave Mortuary with Alrik, examining Daask bodies</li>
+        </ul>
+        <p><strong>Time:</strong> Late evening/night</p>
+        <p><strong>Immediate Threats:</strong> Kill Order on Ark (Daask/Vesha), Riedran psychic mapping (Tylona), Droaam prophecy positioning (unknown)</p>
+    </div>
+
+    <h2>Front 1: The Skyline Gauntlet (Aegis)</h2>
+    
+    <div class="front-box">
+        <p><strong>Location:</strong> Rooftops above the Rose of Shae Lias Theater, Lower Dura</p>
+        <p><strong>NPC:</strong> Veyra (Changeling operative, Droaam accent, professional assassin)</p>
+        <p><strong>Goal:</strong> Pursue Veyra and uncover the truth about the threat to Ark</p>
+        
+        <h3>Skill Challenge: 3 Successes Before 2 Failures</h3>
+        
+        <p><strong>Round 1: The Syrania Leap</strong></p>
+        <ul>
+            <li><strong>Challenge:</strong> Cross massive gap in Syrania Manifest Zone (fluctuating gravity)</li>
+            <li><strong>Primary Skills:</strong> Athletics or Acrobatics</li>
+            <li><strong>Aegis Advantage:</strong> Soulknife mobility, veteran training with verticality</li>
+            <li><strong>Failure Consequence:</strong> 1d6 bludgeoning damage from rough landing on rusted catwalk</li>
+        </ul>
+        
+        <p><strong>Round 2: The Crowded Cogs</strong></p>
+        <ul>
+            <li><strong>Challenge:</strong> Track Veyra through suspended goblin market chaos</li>
+            <li><strong>Primary Skills:</strong> Perception or Insight</li>
+            <li><strong>Aegis Advantage:</strong> House Thuranni training (spot "professional" gait among amateurs)</li>
+            <li><strong>Failure Consequence:</strong> Veyra sets trap (gains positional advantage or plants distraction)</li>
+        </ul>
+        
+        <p><strong>Round 3: The Mirror of Guilt</strong></p>
+        <div class="save-dc">
+            Wisdom Save DC 15 - Resist Trauma Shift
+        </div>
+        
+        <div class="narration">
+            "She stops on the ledge. The rain catches her form mid-change. Young—conscription age. Cyran armor that hasn't been properly fitted yet. The kind of soldier who got handed a weapon three weeks ago and told which tower to defend. The kind your unit killed by the dozen when Thuranni needed to destabilize Cyran command structures. You don't know this one's name. You never did."
+        </div>
+        
+        <div class="npc-line">
+            Veyra's Line: "Do you remember their names? Or did you stop asking after the first dozen?"
+        </div>
+        
+        <p><strong>Success:</strong> Aegis sees through the Changeling mimicry (proportions aren't quite right—she's never actually seen a Cyran conscript up close). Recognizes this as professional tactic. Maintains pursuit, lands cleanly on theater roof.</p>
+        
+        <p><strong>Failure:</strong> Stunned by recognition of systemic complicity until start of next turn. Crashes through skylight into theater foyer, taking 1d10 bludgeoning damage. Surrounded by petrified statues (Vesha's victims—soldiers, workers).</p>
+        
+        <h3>After the Challenge</h3>
+        
+        <p><strong>If Aegis Succeeds (Corners Veyra):</strong></p>
+        <div class="npc-line">
+            Veyra (drops disguise): "You passed. Most don't see through grief that quickly. Now—do you want to waste time killing me, or do you want to know why the Riedrans are in your friend's room right now?"
+        </div>
+        
+        <p><strong>If Aegis Fails (Theater Crash):</strong></p>
+        <p>Veyra watches from above through broken skylight. Option to continue conversation from advantage position, or escape while he's recovering. Party choice determines next steps.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>Front 2: The Psychic Siphon (Ark) - INTERLUDE</h2>
+    
+    <div class="front-box">
+        <p><strong>Location:</strong> Ark's room at the Gilded Eye Hotel</p>
+        <p><strong>NPC:</strong> Ambassador Tylona (Inspired, "very attractive," radiates calm, Riedran authority)</p>
+        <p><strong>Threat:</strong> Tylona has bypassed hotel security to map the "Anomaly's" dreams</p>
+        <p><strong>Duration:</strong> 5-10 minutes. Pull Ark's player from board game for this scene, then he returns.</p>
+        
+        <h3>The Dream</h3>
+        <div class="narration">
+            Ark dreams of Sunset Vale. Thirteen moons hang perfect in the sky. The farm. His family. Peace. Everything is exactly as he remembers—too perfect. Then he smells it: clinical soap mixing with the scent of wheat fields.
+        </div>
+        
+        <div class="save-dc">
+            Wisdom Save DC 13 - Wake Before Mapping Completes
+        </div>
+        
+        <h3>Outcomes</h3>
+        
+        <p><strong>Success (Ark Wakes):</strong></p>
+        <ul>
+            <li>Ark forces himself awake before Tylona completes the mapping</li>
+            <li>Sees Tylona sitting calmly in chair beside his bed</li>
+            <li>Jade Sentira Focus glowing in her hand (not yet placed)</li>
+        </ul>
+        
+        <div class="npc-line">
+            Tylona: "Forgive the intrusion. I heard you were injured. The Unity takes care of its... potential allies."
+        </div>
+        
+        <p><strong>Ark's Options:</strong></p>
+        <ul>
+            <li>Demand she leave (asserts boundary, risks diplomatic incident)</li>
+            <li>Ask what she wants (opens negotiation)</li>
+            <li>Feign injury (gather intel, vulnerable position)</li>
+            <li>Attack (extremely risky given wounded condition)</li>
+        </ul>
+        
+        <p><strong>Failure (Mapping Completes):</strong></p>
+        <ul>
+            <li>Dream deepens, becomes impossibly perfect</li>
+            <li>Tylona places Jade Focus on nightstand</li>
+            <li>Completes psychic mapping (learns about thirteen moons, Sunset Vale, desire for belonging)</li>
+            <li>Leaves before Ark wakes</li>
+            <li><strong>Mechanical Consequence:</strong> Disadvantage on Wisdom saves vs. Riedran enchantment for 24 hours</li>
+        </ul>
+        
+        <p><strong>When Ark wakes later:</strong> Focus still glowing faintly on nightstand, feels strange, dream felt too perfect.</p>
+        
+        <div class="warning">
+            <strong>Tylona Combat Note:</strong> If Ark attacks, Tylona is CR 8+ Inspired with psychic abilities. She will defend herself with Ego Whip or Mind Thrust, then leave. This is NOT a winnable fight for a level 3 character. She's more interested in studying him than killing him.
+        </div>
+        
+        <p><strong>After Scene:</strong> Ark's player returns to board game. Party will learn what happened at convergence.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>Front 3: The Mortuary Sacrament (Flux & Dolor)</h2>
+    
+    <div class="front-box">
+        <p><strong>Location:</strong> Morgrave University Mortuary</p>
+        <p><strong>NPC:</strong> Alrik (Warforged mortician, clinical, detached, helpful)</p>
+        <p><strong>Note:</strong> This is the session's centerpiece with current attendance. Take your time.</p>
+        
+        <h3>The Discovery</h3>
+        
+        <p><strong>Alrik examines the Bugbear bodies:</strong></p>
+        <div class="npc-line">
+            "Necrotically active compounds in the blood. These operatives were already dying before you killed them."
+        </div>
+        
+        <p><strong>The Toxin: Chronotoxin</strong></p>
+        <ul>
+            <li>Project Finality (restricted House Cannith research from the Last War)</li>
+            <li>Self-administered before the mission (6-8 hours before death)</li>
+            <li>Creates cellular temporal displacement</li>
+            <li><strong>Purpose:</strong> Dead man's switch—captured operatives die before talking</li>
+        </ul>
+        
+        <p><strong>The Signature:</strong></p>
+        <ul>
+            <li>Kill Order on Ark signed with "V of Mirrors"</li>
+            <li><strong>Alrik identifies:</strong> Vesha, Medusa underboss operating from Lower Dura (Rose of Shae Lias area)</li>
+        </ul>
+        
+        <div class="npc-line">
+            Alrik: "She controls the antidote. Absolute loyalty through biochemical dependence. Vesha treats everyone like disposable meat—doesn't matter if you're Droaam-born, Sharn-born, goblin, human. You're just a tool she poisons to keep loyal."
+        </div>
+        
+        <h3>The Alchemical Equation</h3>
+        
+        <p><strong>Flux finds crude field manual on Ogre with equation:</strong></p>
+        
+        <p><strong>Yield:</strong> Y = |V · A|</p>
+        <ul>
+            <li>V (Volatility) = 8 (spirit-energy from planar residue in corpses)</li>
+            <li>A (Anchor) = 4 (Cannith stabilizer signature in toxin structure)</li>
+            <li><strong>Current Potential Yield:</strong> 32 units of antidote/toxin</li>
+        </ul>
+        
+        <p><strong>Stability:</strong> S = (V · A) - (C + X)</p>
+        <ul>
+            <li><strong>Standard Goal:</strong> S = 0 (perfect stability, no explosion)</li>
+            <li>C (Containment) = 12 (fixed value from Daask log stabilizers)</li>
+            <li>X (Catalyst) = Variable Flux must provide</li>
+            <li><strong>Required for Standard Stability:</strong> X = 20 (since 32 - 12 = 20)</li>
+        </ul>
+        
+        <div class="hidden-solution">
+            <h3>🌙 The Hidden "Baker's Dozen" Solution (Don't Announce)</h3>
+            <p><strong>Discovery Methods:</strong></p>
+            <ul>
+                <li>High Intelligence check (20+) while calculating: Flux notices S = 1 also creates stability</li>
+                <li>Dolor's Religion/Insight: "Thirteen minus one. The Baker's Dozen. The lost moon."</li>
+                <li>They accidentally provide X = 19 and you let it work</li>
+            </ul>
+            
+            <p><strong>If X = 19 (S = 1):</strong></p>
+            <ul>
+                <li>Creates "Dreaming Antidote" that resonates with Dal Quor</li>
+                <li>Thirteen vials form instead of twelve</li>
+                <li>Vials shimmer with faint moonlight</li>
+                <li>Dolor's crystallized eye flares during synthesis</li>
+            </ul>
+            
+            <p><strong>Bonus:</strong> Drinker gains "Crya's Blessing" for 8 hours</p>
+            <ul>
+                <li>One reroll on a failed Wisdom save (lost moon shields their mind)</li>
+                <li>Vivid, prophetic dreams (narrative only, but can provide hints)</li>
+            </ul>
+            
+            <p><strong>Cost:</strong> Dal Quor Resonance</p>
+            <ul>
+                <li>Dolor has brief vision of glass towers and white moon</li>
+                <li>Something vast notices him noticing it</li>
+                <li>Ark feels the vision too (thirteen-moon resonance)</li>
+                <li>Until next long rest: disadvantage on saves vs. psychic damage</li>
+                <li>Tylona can more easily track/influence them</li>
+            </ul>
+            
+            <div class="narration">
+                The synthesis shouldn't work with those ratios. But as Dolor's blood mixes with the Chronotoxin components, something shifts. The dragonmark blazes violet-white. His crystallized eye opens onto somewhere else. Glass spires. A white moon. And something vast that turns its attention toward you both.
+            </div>
+            
+            <div class="npc-line">
+                Alrik: "Fascinating. I've read about this in pre-Galifar texts. The Giants called it 'Crya's Breath'—alchemy that breathes with the rhythm of the lost moon. It shouldn't be possible in this age."
+            </div>
+        </div>
+        
+        <h3>Catalyst Reference Table</h3>
+        
+        <table>
+            <tr>
+                <th>Catalyst Item</th>
+                <th>X Value</th>
+                <th>Resource Cost</th>
+            </tr>
+            <tr>
+                <td>Sentira Shard (Joy)</td>
+                <td>+10</td>
+                <td>Consumes shard; Ark feels psychic emptiness</td>
+            </tr>
+            <tr>
+                <td>Sentira Shard (Grief)</td>
+                <td>+6</td>
+                <td>Consumes shard; intensifies Dolor's visions</td>
+            </tr>
+            <tr>
+                <td>Riedran Jade Dust</td>
+                <td>+4</td>
+                <td>From Ark's focus; leaves Riedran signature on batch</td>
+            </tr>
+            <tr>
+                <td>Gnoll Ear (Dried)</td>
+                <td>+3</td>
+                <td>Consumed from Session 1 harvest</td>
+            </tr>
+            <tr>
+                <td>Blood of the Penitent</td>
+                <td>+2 per donation</td>
+                <td>Dolor takes 1d4 necrotic damage per donation</td>
+            </tr>
+        </table>
+        
+        <h3>Throttling Option (Advanced)</h3>
+        
+        <p>Flux can attempt Intelligence (Alchemist's Supplies) check to reduce V or A variables:</p>
+        <ul>
+            <li><strong>Success:</strong> Lowers yield but makes synthesis safer (e.g., V=4 → Yield=16, only needs X=4)</li>
+            <li><strong>Failure:</strong> Variables stay at 8/4. If insufficient catalyst provided → S ≠ 0 → explosion (2d6 force damage to all in laboratory)</li>
+        </ul>
+        
+        <h3>Flux's Choice</h3>
+        
+        <ol>
+            <li><strong>High Yield Path:</strong> Accept V=8, A=4, provide X=20 (likely requires multiple Blood of Penitent donations)</li>
+            <li><strong>Baker's Dozen Path:</strong> Provide X=19 if discovered (S=1, "Dreaming Antidote")</li>
+            <li><strong>Throttle Path:</strong> Attempt to reduce variables, risk explosion if failed</li>
+            <li><strong>Delay/Alternative:</strong> Don't synthesize now, pursue other options</li>
+        </ol>
+        
+        <h3>If Flux Proceeds: Dolor's Sacrament</h3>
+        
+        <div class="npc-line">
+            Dolor (calm): "How much blood do you need?"
+        </div>
+        
+        <p><strong>The Ritual (Per Donation):</strong></p>
+        <ul>
+            <li>Alrik prepares incision site</li>
+            <li>Dolor's dragonmark (Mark of Finding, violet variant) flares</li>
+            <li>Dolor takes 1d4 necrotic damage</li>
+            <li>Dolor makes endurance check (Constitution or Wisdom—DM choice)</li>
+        </ul>
+        
+        <h3>Dolor's Pain Progression (Roll-Dependent)</h3>
+        
+        <p><strong>Low Roll (Below 10) - First Donations:</strong></p>
+        <div class="narration">
+            The necrotic burn spreads from the incision. Not just pain—images. Cannith laboratories. Prisoners strapped to tables. The same toxin eating through their cells. Screaming. Thrashing. Flesh blackening from the inside. He can see them. Feel what they felt. The terror of your own body becoming foreign.
+        </div>
+        <div class="npc-line">
+            Dolor (struggling, voice tight): "I see them. The ones they tested on. I feel... what they felt. Agonia... please... let this mean something..."
+        </div>
+        
+        <p><strong>Medium Roll (10-17) - Processing:</strong></p>
+        <div class="narration">
+            The visions continue but Dolor starts processing them theologically. The pain is real but he's choosing to continue.
+        </div>
+        <div class="npc-line">
+            Dolor (breathing hard, steadier): "They screamed because they didn't understand. They thought it was happening to them. But it's not. It's just... truth. The body, showing what it is."
+        </div>
+        
+        <p><strong>High Roll (18+) - Transcendence:</strong></p>
+        <div class="narration">
+            The pain transforms. The visions of test subjects don't stop—they join him. Not as horror, but as shared witness. The dragonmark blooms violet, spreading up his arm.
+        </div>
+        <div class="npc-line">
+            Dolor (ecstatic, tears mixing with blood): "I understand now. They weren't being destroyed. They were being shown. Agonia doesn't take anything. She removes the blindness. They're here with me now. We're all praying to her."
+        </div>
+        
+        <div class="barker-horror">
+            <h3>💀 NATURAL 20 - FULL BARKER TRANSCENDENCE</h3>
+            
+            <div class="narration">
+                Dolor's breathing changes. Not labored anymore—rhythmic. Almost... peaceful. The necrotic burn spreads up his neck and he <em>laughs</em>, low and wondering. Alrik's incision tool is still cutting, blood still flowing, but Dolor's face shows something that shouldn't be there during vivisection: <strong>bliss</strong>.
+                
+                <br><br>The dragonmark doesn't just bloom—it <em>pulses</em> in time with his heartbeat, each throb sending violet light through the darkened mortuary. The test subjects in his vision aren't screaming anymore. They're <em>singing</em>. A harmony made of agony and understanding.
+            </div>
+            
+            <p><strong>Dolor's Nat 20 Lines (Hellraiser-Coded):</strong></p>
+            
+            <div class="npc-line">
+                "There... <em>there</em>. That's the border. Do you feel it, Flux? Where the body stops lying and starts <em>confessing</em>?"
+            </div>
+            
+            <p><strong>If Flux hesitates:</strong></p>
+            <div class="npc-line">
+                "Don't. Please don't. I've been... exploring. At the furthest limits of what flesh can tell us. And Agonia is waiting on the other side."
+            </div>
+            
+            <p><strong>After another donation:</strong></p>
+            <div class="npc-line">
+                "To think I hesitated. To think I thought this was <em>sacrifice</em>. It's not. It's archaeology. Every cut, every burn—we're excavating truth from meat."
+            </div>
+            
+            <p><strong>When dragonmark spreads:</strong></p>
+            <div class="npc-line">
+                "She promised me I would understand pain. But she didn't say it would feel like <em>this</em>. Like coming home. Like remembering something I never knew."
+            </div>
+            
+            <div class="narration">
+                The dragonmark has spread from Dolor's arm to his chest, his neck. Violet lines pulsing like veins but <em>wrong</em>—they're not following his anatomy, they're writing something new. The crystallized eye doesn't blink anymore. Just stares, seeing through the walls, through the city, into something else.
+                
+                <br><br>Blood pools on the mortuary table but Dolor's breathing is steady. Almost meditative. The test subjects in his vision aren't screaming now. They're gathered around him like witnesses at a sacrament. And they're smiling.
+                
+                <br><br>When Alrik makes the final incision, Dolor <em>laughs</em>—not hysterical, not manic. Quiet. Satisfied. Like someone who just solved a puzzle they've been working on their entire life.
+            </div>
+            
+            <p><strong>Final Line (whispered, tears but smiling):</strong></p>
+            <div class="npc-line">
+                "We have such truths to show you. All of you. Agonia's been waiting so long to share this. The body doesn't have to be a prison. It can be a <em>scripture</em>. You just have to learn to read the language written in nerve and bone."
+            </div>
+            
+            <p><strong>Then he passes out.</strong> Not from blood loss—from completion. Like a monk finishing meditation.</p>
+            
+            <h3>Permanent Changes (If Nat 20 Achieved)</h3>
+            
+            <p><strong>Benefits:</strong></p>
+            <ul>
+                <li>Advantage on saves against fear and pain-based effects</li>
+                <li>Can telepathically sense other creatures experiencing extreme physical suffering within 30ft</li>
+            </ul>
+            
+            <p><strong>Costs:</strong></p>
+            <ul>
+                <li>Disadvantage on Charisma (Persuasion) with those unfamiliar with pain-as-theology</li>
+                <li>NPCs who see his dragonmark/crystallized eye must make Wisdom save or feel instinctively unsettled</li>
+                <li>Dolor occasionally spaces out, seeing the test subjects "always with him now"</li>
+            </ul>
+        </div>
+        
+        <h3>Alrik's Observations</h3>
+        
+        <p><strong>After Donation 1:</strong> "Your friend is experiencing significant distress. I can stop this."</p>
+        <p><strong>After Donation 2:</strong> "He's processing the trauma differently now. Theological framework, perhaps."</p>
+        <p><strong>After Donation 3+:</strong> "I don't understand what I'm witnessing. This isn't pain tolerance. This is transformation."</p>
+        <p><strong>If High Rolls:</strong> "In all my centuries of mortuary work, I've never seen someone achieve rapture through necrotic toxin exposure."</p>
+        <p><strong>If Nat 20:</strong> "Your friend... I need you to understand what I'm witnessing. This isn't religious ecstasy. This isn't even masochism. He's achieved something I've only read about in pre-Dhakaani texts. The flesh mystics called it <em>Ekorad</em>—'the truth that cuts both ways.' He's not tolerating pain. He's <strong>conversing</strong> with it."</p>
+        
+        <p><strong>Flux's Choice After Each Donation:</strong></p>
+        <ul>
+            <li>Continue (more catalyst, watches Dolor suffer/transcend)</li>
+            <li>Stop (preserves Dolor, might not have enough antidote)</li>
+            <li>Intervene (comfort/help, might break Dolor's focus)</li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>Convergence: The Gilded Eye</h2>
+    
+    <div class="front-box">
+        <p><strong>Location:</strong> Ark's room at the Gilded Eye Hotel</p>
+        <p><strong>Travel Time:</strong> Negligible (party takes cabs liberally)</p>
+        <p><strong>Timing:</strong> Pull Ark's player back from board game for this scene.</p>
+        
+        <h3>Convergence Sequence</h3>
+        
+        <p><strong>As Front 3 concludes:</strong></p>
+        <div class="npc-line">
+            Alrik (as Flux caps final vial
