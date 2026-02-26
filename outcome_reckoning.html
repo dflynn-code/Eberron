@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reckoning — The Dreaming Dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #d4cbb8;
+    --dim: #7a7060;
+    --bg: #0a080f;
+    --accent: #6a3a8a;
+    --accent-bright: #c4a8e0;
+    --accent-mid: #9070b8;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%   { opacity: 0; }
+    50%  { opacity: var(--max-opacity); }
+    100% { opacity: 0.05; }
+  }
+
+  /* orbiting motes — represent the shattered orrery */
+  .mote {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: var(--accent-bright);
+    animation: orbit var(--od) linear infinite;
+    animation-delay: var(--odelay);
+    opacity: 0;
+  }
+  @keyframes orbit {
+    0%   { opacity: 0; transform: translate(var(--ox), var(--oy)) rotate(0deg) translateX(var(--or)) rotate(0deg); }
+    10%  { opacity: var(--omax); }
+    90%  { opacity: var(--omax); }
+    100% { opacity: 0; transform: translate(var(--ox), var(--oy)) rotate(360deg) translateX(var(--or)) rotate(-360deg); }
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 100px 32px 140px;
+    animation: pagerise 2s ease both;
+  }
+  @keyframes pagerise {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fade 3s ease both;
+    animation-delay: 0.3s;
+  }
+
+  .choice-marker {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    text-align: center;
+    opacity: 0.6;
+    margin-bottom: 16px;
+    animation: fade 3s ease both;
+    animation-delay: 0.6s;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 400;
+    text-align: center;
+    color: var(--accent-bright);
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    margin-bottom: 56px;
+    animation: fade 3s ease both;
+    animation-delay: 0.9s;
+    text-shadow: 0 0 50px rgba(106,58,138,0.7);
+  }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0;
+    animation: fade 3s ease both;
+    animation-delay: 1.1s;
+  }
+  .rule::before, .rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to var(--dir, right), transparent, rgba(106,58,138,0.4));
+  }
+  .rule::after { --dir: left; }
+  .rule-gem { color: var(--accent-bright); font-size: 10px; opacity: 0.6; }
+
+  .prose {
+    font-size: 17.5px;
+    color: var(--ink);
+    margin-bottom: 28px;
+    animation: fade 3s ease both;
+  }
+  .prose em { font-style: italic; color: #c4b898; }
+  .prose strong { font-weight: 500; color: var(--accent-bright); }
+
+  .prose.d1 { animation-delay: 1.3s; }
+  .prose.d2 { animation-delay: 1.8s; }
+  .prose.d3 { animation-delay: 2.3s; }
+  .prose.d4 { animation-delay: 2.8s; }
+  .prose.d5 { animation-delay: 3.3s; }
+  .prose.d6 { animation-delay: 3.8s; }
+  .prose.d7 { animation-delay: 4.3s; }
+
+  /* The vision block — the orrery moment */
+  .vision {
+    margin: 56px 0;
+    padding: 36px 32px;
+    border: 1px solid rgba(106,58,138,0.2);
+    background: rgba(106,58,138,0.04);
+    position: relative;
+    animation: fade 4s ease both;
+    animation-delay: 3.0s;
+  }
+  .vision::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(106,58,138,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .vision-label {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    margin-bottom: 20px;
+    opacity: 0.7;
+    position: relative;
+    z-index: 1;
+  }
+  .vision p {
+    font-size: 17px;
+    font-style: italic;
+    color: rgba(196,168,224,0.85);
+    line-height: 1.9;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .vision p:last-child { margin-bottom: 0; }
+
+  /* Crya's name — appears once, weighted */
+  .crya-name {
+    display: block;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(20px, 3.5vw, 28px);
+    color: var(--accent-bright);
+    text-align: center;
+    letter-spacing: 0.1em;
+    margin: 48px 0 8px;
+    text-shadow: 0 0 60px rgba(106,58,138,0.8), 0 0 120px rgba(106,58,138,0.3);
+    animation: crya-appear 5s ease both;
+    animation-delay: 3.5s;
+  }
+  @keyframes crya-appear {
+    0%   { opacity: 0; letter-spacing: 0.3em; }
+    100% { opacity: 1; letter-spacing: 0.1em; }
+  }
+
+  .coda {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--dim);
+    text-align: center;
+    margin-top: 64px;
+    animation: fade 4s ease both;
+    animation-delay: 5s;
+  }
+
+  .page-footer {
+    margin-top: 100px;
+    text-align: center;
+    font-size: 11px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.2em;
+    color: rgba(100,90,80,0.3);
+    text-transform: uppercase;
+    animation: fade 5s ease both;
+    animation-delay: 5.5s;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @media (max-width: 520px) {
+    .wrapper { padding: 60px 20px 80px; }
+    .vision { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div id="motes"></div>
+
+<div class="wrapper">
+
+  <p class="eyebrow">The Fractured Orrery &nbsp;·&nbsp; The Dreaming Dark</p>
+  <p class="choice-marker">II &nbsp;·&nbsp; The Reckoning</p>
+  <h1>Look at What You're Carrying</h1>
+
+  <div class="rule"><span class="rule-gem">◆</span></div>
+
+  <p class="prose d1">
+    You turn around.
+  </p>
+
+  <p class="prose d2">
+    It does not look like what you expected. You thought it would be monstrous —
+    a wound, a hunger, something broken loose from somewhere it should not have been.
+    What you find instead is <em>enormous.</em>
+    Not malicious. Not suffering. Simply vast — the way the sky is vast,
+    the way a history that predates every living thing you have ever known is vast —
+    and looking at you with an attention that has no cruelty in it.
+    Only recognition.
+  </p>
+
+  <p class="prose d3">
+    It has been inside you since before Sharn. It was inside you before
+    you had language for what it was. Some part of you — the part that sometimes
+    felt the wrongness of the sky, the strangeness of this moon, the particular
+    way the Mourning moved — <strong>always knew.</strong>
+  </p>
+
+  <div class="vision">
+    <div class="vision-label">What opens inside you</div>
+    <p>
+      There were giants once who understood the shape of the planes — not as
+      philosophy, not as theology, but as craft. They built instruments.
+      They encoded the movement of things that should not be moved,
+      and they <em>named</em> what they found.
+    </p>
+    <p>
+      You see their hands on the mechanism. You see the scale of it —
+      a great orrery, not of moons and planets, but of <em>planes themselves,</em>
+      their movements and alignments tracked across instruments of a precision
+      that no living craftsperson could replicate.
+    </p>
+    <p>
+      And you see the moment they chose to break it.
+      Not because they had to.
+      Because what the orrery showed them was something they were not prepared to let
+      move freely through the world.
+      Something that had always been there,
+      between the turning of the planes,
+      older than the giants,
+      patient as geography.
+    </p>
+    <p>
+      They fractured their own great work.
+      They scattered the pieces across realms.
+      They called what they had found a name that they then removed from every record
+      they had the reach to touch.
+    </p>
+    <p>
+      But a piece of it came with you.
+    </p>
+  </div>
+
+  <span class="crya-name">Crya</span>
+
+  <p class="prose d5" style="text-align:center; font-size: 15px; color: var(--dim); font-style: italic; margin-top: 8px; margin-bottom: 48px;">
+    You do not know why you know the name.<br>
+    You know it anyway.
+  </p>
+
+  <p class="prose d6">
+    The entity within you does not answer to it. It is older than the name.
+    But the name is a <em>handle</em> — something to hold onto in the dark —
+    and you understand now that handles are what make things possible to carry
+    without being crushed.
+  </p>
+
+  <p class="prose d7">
+    You wake. Your hands are steady.
+    There is something behind your eyes that was not there before —
+    not power, not exactly. More like the feeling of finally seeing the floor
+    of a room you have been standing in for years without looking down.
+  </p>
+
+  <p class="coda">
+    You looked.<br>
+    Now you know the shape of what you carry.<br>
+    That is not nothing.
+  </p>
+
+  <div class="page-footer">The Fractured Orrery &nbsp;·&nbsp; Session Five</div>
+
+</div>
+
+<script>
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 1.8 + 0.3;
+    s.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --d: ${4 + Math.random() * 10}s;
+      --delay: ${Math.random() * 10}s;
+      --max-opacity: ${0.1 + Math.random() * 0.4};
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // drifting motes like fragments of the shattered orrery
+  const motesEl = document.getElementById('motes');
+  for (let i = 0; i < 12; i++) {
+    const m = document.createElement('div');
+    m.className = 'mote';
+    const sz = Math.random() * 2 + 1;
+    m.style.cssText = `
+      width: ${sz}px; height: ${sz}px;
+      left: 50%; top: 50%;
+      --ox: ${(Math.random() - 0.5) * 80}vw;
+      --oy: ${(Math.random() - 0.5) * 80}vh;
+      --or: ${60 + Math.random() * 200}px;
+      --od: ${20 + Math.random() * 40}s;
+      --odelay: ${Math.random() * 20}s;
+      --omax: ${0.1 + Math.random() * 0.3};
+    `;
+    motesEl.appendChild(m);
+  }
+</script>
+
+</body>
+</html>

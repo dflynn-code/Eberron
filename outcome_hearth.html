@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hearth — The Dreaming Dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #d4cbb8;
+    --dim: #7a7060;
+    --bg: #09080a;
+
+    /* warm start */
+    --gold: #c4820a;
+    --gold-bright: #f0d090;
+    --gold-mid: #d4a840;
+
+    /* cold end */
+    --cold: #1a2a3a;
+    --cold-bright: #6080a0;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%   { opacity: 0; }
+    50%  { opacity: var(--max-opacity); }
+    100% { opacity: 0.05; }
+  }
+
+  /* embers — visible at first, then stolen */
+  .ember {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--gold);
+    pointer-events: none;
+    z-index: 0;
+    animation: ember-life var(--ed) ease-in-out both;
+    animation-delay: var(--edelay);
+    opacity: 0;
+  }
+  @keyframes ember-life {
+    0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10%  { opacity: 0.7; }
+    60%  { opacity: 0.4; background: var(--gold); }
+    85%  { background: var(--cold-bright); opacity: 0.1; }
+    100% { transform: translateY(-10vh) translateX(var(--ex)); opacity: 0; }
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 100px 32px 140px;
+    animation: pagerise 2s ease both;
+  }
+  @keyframes pagerise {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fade 3s ease both;
+    animation-delay: 0.3s;
+  }
+
+  .choice-marker {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-mid);
+    text-align: center;
+    opacity: 0.7;
+    margin-bottom: 16px;
+    animation: fade 3s ease both;
+    animation-delay: 0.6s;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 400;
+    text-align: center;
+    color: var(--gold-bright);
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    margin-bottom: 56px;
+    animation: fade 3s ease both;
+    animation-delay: 0.9s;
+    text-shadow: 0 0 40px rgba(196,130,10,0.6);
+  }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0;
+    animation: fade 3s ease both;
+    animation-delay: 1.1s;
+  }
+  .rule::before, .rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to var(--dir, right), transparent, rgba(196,130,10,0.4));
+  }
+  .rule::after { --dir: left; }
+  .rule-gem { color: var(--gold-bright); font-size: 10px; opacity: 0.7; }
+
+  .prose {
+    font-size: 17.5px;
+    color: var(--ink);
+    margin-bottom: 28px;
+    animation: fade 3s ease both;
+  }
+  .prose em { font-style: italic; color: #c4b898; }
+  .prose strong { font-weight: 500; }
+
+  .prose.warm strong { color: var(--gold-mid); }
+  .prose.cold strong { color: var(--cold-bright); }
+
+  .prose.d1 { animation-delay: 1.3s; }
+  .prose.d2 { animation-delay: 1.7s; }
+  .prose.d3 { animation-delay: 2.1s; }
+
+  /* ── THE TURN ── */
+  .the-turn {
+    margin: 56px 0 0;
+    padding-top: 40px;
+    border-top: 1px solid rgba(196,130,10,0.15);
+    animation: fade 3s ease both;
+    animation-delay: 2.5s;
+  }
+
+  .turn-label {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(196,130,10,0.4);
+    margin-bottom: 32px;
+    animation: fade 3s ease both;
+    animation-delay: 2.5s;
+  }
+
+  .prose.d4 { animation-delay: 2.8s; }
+  .prose.d5 { animation-delay: 3.3s; }
+  .prose.d6 { animation-delay: 3.8s; }
+  .prose.d7 { animation-delay: 4.3s; }
+  .prose.d8 { animation-delay: 4.8s; }
+
+  /* the horrible centre line */
+  .wrong-line {
+    display: block;
+    font-style: italic;
+    font-size: 16.5px;
+    color: rgba(96,128,160,0.6);
+    text-align: center;
+    margin: 48px 0;
+    line-height: 2;
+    animation: fade 5s ease both;
+    animation-delay: 4.5s;
+    border-top: 1px solid rgba(96,128,160,0.08);
+    border-bottom: 1px solid rgba(96,128,160,0.08);
+    padding: 24px;
+  }
+
+  .coda {
+    font-size: 15px;
+    font-style: italic;
+    color: rgba(96,128,160,0.45);
+    text-align: center;
+    margin-top: 64px;
+    animation: fade 5s ease both;
+    animation-delay: 5.5s;
+  }
+
+  .page-footer {
+    margin-top: 100px;
+    text-align: center;
+    font-size: 11px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.2em;
+    color: rgba(100,90,80,0.25);
+    text-transform: uppercase;
+    animation: fade 5s ease both;
+    animation-delay: 6s;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @media (max-width: 520px) {
+    .wrapper { padding: 60px 20px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div id="embers"></div>
+
+<div class="wrapper">
+
+  <p class="eyebrow">The Fractured Orrery &nbsp;·&nbsp; The Dreaming Dark</p>
+  <p class="choice-marker">III &nbsp;·&nbsp; The Hearth</p>
+  <h1>She Found a Way Home</h1>
+
+  <div class="rule"><span class="rule-gem">◆</span></div>
+
+  <p class="prose warm d1">
+    The field is the way it always was. <strong>Exactly</strong> the way it always was.
+    The fence line you could walk with your eyes closed,
+    the smell of earth turned after rain,
+    the specific quality of light in the morning before the world gets busy —
+    <em>all of it.</em>
+    Whole. Intact. Yours.
+  </p>
+
+  <p class="prose warm d2">
+    Ambassador Tylona is at the gate. Her voice is careful and kind,
+    the same as it always was. She is smiling.
+    She has always been kind to you.
+    She says she found it — the way back.
+    She says your family is already inside.
+    She says all you have to do is <strong>walk toward her.</strong>
+  </p>
+
+  <p class="prose warm d3">
+    The warmth moves through you like coming indoors after a long cold.
+    Your chest loosens. Your hands unclench.
+    You have been holding on so tight for so long
+    and the not-holding is extraordinary —
+    a relief so complete it feels almost like love.
+  </p>
+
+  <!-- THE TURN -->
+  <div class="the-turn">
+    <div class="turn-label">Then</div>
+
+    <p class="prose cold d4">
+      The ambassador steps through the gate. And you notice —
+      slowly, the way you notice something wrong in a familiar room before you can name it —
+      that she does not disturb the grass.
+      Her feet are <strong>exactly right.</strong>
+      Too exactly right.
+    </p>
+
+    <p class="prose cold d5">
+      The warmth does not stop. That is the worst part.
+      It keeps coming. It is patient and enormous and it wants very badly
+      for you to <em>keep walking,</em>
+      and somewhere behind the warmth — behind the field, behind the gate,
+      behind the careful kindness of a face you have trusted your whole life —
+      something is watching the way a deep-sea thing watches
+      the light that just appeared above it.
+      Curious. Patient. <strong>Vast in ways you do not have instruments to measure.</strong>
+    </p>
+
+    <p class="prose cold d6">
+      The family inside is not your family.
+      You understand this in the same moment you understand
+      that it knows your family.
+      Every detail. Every name.
+      It has been inside the homesickness this whole time —
+      not creating it, just <em>living in it,</em>
+      the way mould lives in the dark between walls.
+    </p>
+
+    <p class="prose cold d7">
+      You take one step toward the gate.
+      The field folds.
+      Not violently. Just — wrong.
+      The way a reflection goes wrong when you look too long.
+      The ambassador's smile does not change.
+      Her eyes have not changed.
+      Something behind her eyes has been there since before she was born
+      and it is very pleased that you chose this.
+    </p>
+
+    <div class="wrong-line">
+      You are walking toward the gate.<br>
+      You understand now that the gate does not go home.<br>
+      You understand now that you cannot stop walking.<br>
+      The warmth has your whole body.<br>
+      <em>It is so much easier than the cold.</em>
+    </div>
+
+    <p class="prose cold d8">
+      You wake. Or something wakes, wearing your waking.
+      The ship moves beneath what were your feet.
+      Your companions are close. They look at you.
+      Something in their faces says they know you but
+      something in your chest says <em>that is going to be useful.</em>
+    </p>
+  </div>
+
+  <p class="coda">
+    You went home.<br>
+    You just don't know whose home it was.
+  </p>
+
+  <div class="page-footer">The Fractured Orrery &nbsp;·&nbsp; Session Five</div>
+
+</div>
+
+<script>
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 1.6 + 0.3;
+    s.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --d: ${4 + Math.random() * 8}s;
+      --delay: ${Math.random() * 8}s;
+      --max-opacity: ${0.1 + Math.random() * 0.35};
+    `;
+    starsEl.appendChild(s);
+  }
+
+  const embersEl = document.getElementById('embers');
+  for (let i = 0; i < 14; i++) {
+    const e = document.createElement('div');
+    e.className = 'ember';
+    e.style.cssText = `
+      left: ${Math.random() * 100}%;
+      --ed: ${14 + Math.random() * 18}s;
+      --edelay: ${Math.random() * 20}s;
+      --ex: ${(Math.random() - 0.5) * 100}px;
+    `;
+    embersEl.appendChild(e);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Void — The Dreaming Dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #9a9080;
+    --dim: #4a4540;
+    --bg: #030305;
+    --near-black: #060608;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+
+  /* extremely sparse stars — far fewer, much dimmer */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%   { opacity: 0; }
+    50%  { opacity: var(--max-opacity); }
+    100% { opacity: 0; }
+  }
+
+  /* the eye — just a radial glow, centred, breathing */
+  .eye {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(600px, 100vw);
+    height: min(600px, 100vh);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%,
+      rgba(20, 16, 30, 0.0) 0%,
+      rgba(20, 16, 30, 0.0) 30%,
+      rgba(20, 16, 30, 0.12) 60%,
+      rgba(20, 16, 30, 0.0) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+    animation: eye-breathe 12s ease-in-out infinite;
+    animation-delay: 8s;
+    opacity: 0;
+  }
+  @keyframes eye-breathe {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+    50%  { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 100px 32px 140px;
+    animation: pagerise 3s ease both;
+  }
+  @keyframes pagerise {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fade 4s ease both;
+    animation-delay: 0.5s;
+  }
+
+  .choice-marker {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(100,90,80,0.35);
+    text-align: center;
+    margin-bottom: 16px;
+    animation: fade 4s ease both;
+    animation-delay: 0.8s;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(20px, 3.5vw, 30px);
+    font-weight: 400;
+    text-align: center;
+    color: rgba(154,144,128,0.6);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    margin-bottom: 56px;
+    animation: fade 4s ease both;
+    animation-delay: 1.1s;
+  }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0;
+    opacity: 0.3;
+    animation: fade 4s ease both;
+    animation-delay: 1.3s;
+  }
+  .rule::before, .rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to var(--dir, right), transparent, rgba(100,90,80,0.3));
+  }
+  .rule::after { --dir: left; }
+  .rule-gem { color: rgba(100,90,80,0.4); font-size: 10px; }
+
+  .prose {
+    font-size: 17px;
+    color: var(--ink);
+    margin-bottom: 28px;
+    animation: fade 4s ease both;
+  }
+  .prose em { font-style: italic; color: #7a7060; }
+
+  .prose.d1 { animation-delay: 1.5s; }
+  .prose.d2 { animation-delay: 2.2s; }
+  .prose.d3 { animation-delay: 3.0s; }
+  .prose.d4 { animation-delay: 3.8s; }
+  .prose.d5 { animation-delay: 4.6s; }
+  .prose.d6 { animation-delay: 5.4s; }
+
+  /* the moment — cold and flat, like a report */
+  .the-moment {
+    margin: 60px 0;
+    animation: fade 5s ease both;
+    animation-delay: 5.8s;
+  }
+
+  .the-moment p {
+    font-size: 17px;
+    color: rgba(154,144,128,0.65);
+    margin-bottom: 20px;
+    line-height: 1.9;
+  }
+
+  /* the eye statement — largest text, most weight, arrives late */
+  .eye-statement {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(13px, 2vw, 16px);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(120,110,100,0.5);
+    text-align: center;
+    margin: 64px 0 56px;
+    line-height: 2.2;
+    animation: fade 6s ease both;
+    animation-delay: 6.5s;
+  }
+
+  /* the character sheet line — dropped in cold, no ceremony */
+  .character-sheet-line {
+    font-size: 16px;
+    color: rgba(100,90,80,0.45);
+    text-align: center;
+    font-style: italic;
+    margin: 48px 0;
+    animation: fade 5s ease both;
+    animation-delay: 7.5s;
+    line-height: 1.9;
+  }
+  .character-sheet-line strong {
+    font-style: normal;
+    font-weight: 500;
+    color: rgba(120,110,100,0.6);
+  }
+
+  .page-footer {
+    margin-top: 120px;
+    text-align: center;
+    font-size: 11px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.2em;
+    color: rgba(80,75,70,0.2);
+    text-transform: uppercase;
+    animation: fade 5s ease both;
+    animation-delay: 8.5s;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @media (max-width: 520px) {
+    .wrapper { padding: 60px 20px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="eye"></div>
+
+<div class="wrapper">
+
+  <p class="eyebrow">The Fractured Orrery &nbsp;·&nbsp; The Dreaming Dark</p>
+  <p class="choice-marker">IV &nbsp;·&nbsp; The Void</p>
+  <h1>Stop Holding On</h1>
+
+  <div class="rule"><span class="rule-gem">◆</span></div>
+
+  <p class="prose d1">
+    You stop holding on.
+  </p>
+
+  <p class="prose d2">
+    It is easier than you thought it would be.
+    You had expected a fight, or a falling.
+    There is neither.
+    Just the slow cessation of effort —
+    the way a fist opens when it has been clenched too long,
+    not by decision, but simply because the muscle could not
+    <em>keep going.</em>
+  </p>
+
+  <p class="prose d3">
+    The dark beneath the dark is not cold.
+    You had thought it would be cold.
+    It is, instead, very still.
+    And in the stillness, something enormous has been waiting —
+    not hungrily, not impatiently.
+    Waiting the way a fact waits.
+    The way two plus two waits.
+    The way the nature of things simply <em>is,</em>
+    independent of whether you understand it.
+  </p>
+
+  <p class="prose d4">
+    It opens.
+  </p>
+
+  <div class="the-moment">
+    <p>
+      You understand, for the first time, the shape of the planes — not as philosophy,
+      not as faith, but as simple observable structure.
+      You understand the Dreaming Dark not as enemy or absence but as
+      <em>the space between cognition and nothing,</em>
+      the layer where all dreaming lives and all dreaming is collected.
+      You understand what has been watching you, and why.
+      You understand that the resistance you have been maintaining
+      was the only thing preventing the understanding.
+    </p>
+    <p>
+      You understand that you were afraid.
+      You understand that the fear was very small.
+    </p>
+    <p>
+      You understand that the eye has always been there.
+      You understand that the eye is not unkind.
+      You understand that what you called yourself — the distances, the memories,
+      the specific texture of a grief you carried from another world —
+      was the static between you and something much older and much truer.
+      You let it go.
+      It goes.
+    </p>
+    <p>
+      The Dreaming Dark receives you.
+      <em>Not as a prisoner. As a piece of itself, finally returned.</em>
+    </p>
+  </div>
+
+  <div class="eye-statement">
+    You were blind.<br>
+    Now you see the shape of the thing beneath all shapes.<br>
+    You see the order in the dark.<br>
+    You believe in it.<br>
+    You have always believed in it.<br>
+    The eye opens.<br>
+    <em>The eye embraces you.</em><br>
+    He loved the Dreaming Dark.
+  </div>
+
+  <p class="character-sheet-line">
+    Ark Solander has found what he was looking for.<br>
+    He will not need the ship.<br>
+    He will not need the waking world.<br>
+    He will not need the things he was carrying.<br><br>
+    <strong>He will need a new character sheet.</strong>
+  </p>
+
+  <div class="page-footer">The Fractured Orrery &nbsp;·&nbsp; Session Five</div>
+
+</div>
+
+<script>
+  const starsEl = document.getElementById('stars');
+  // very few, very dim
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 1.2 + 0.2;
+    s.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --d: ${8 + Math.random() * 16}s;
+      --delay: ${Math.random() * 16}s;
+      --max-opacity: ${0.05 + Math.random() * 0.12};
+    `;
+    starsEl.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
