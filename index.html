@@ -1,775 +1,627 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Session 3: The Bloody Handshake</title>
-    <style>
-        body {
-            font-family: 'Georgia', serif;
-            max-width: 8.5in;
-            margin: 0 auto;
-            padding: 0.5in;
-            background: #f5f1e8;
-            color: #2c2416;
-            line-height: 1.6;
-        }
-        h1 {
-            text-align: center;
-            border-bottom: 3px solid #8b4513;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            font-size: 28px;
-        }
-        h2 {
-            background: #8b4513;
-            color: #f5f1e8;
-            padding: 8px 12px;
-            margin-top: 25px;
-            border-left: 5px solid #5c2e0a;
-        }
-        h3 {
-            color: #8b4513;
-            border-bottom: 2px solid #d4a574;
-            padding-bottom: 5px;
-            margin-top: 20px;
-        }
-        .session-status {
-            background: #ffe4b5;
-            border: 2px solid #8b4513;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 5px;
-        }
-        .front-box {
-            background: white;
-            border: 2px solid #8b4513;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 5px;
-            page-break-inside: avoid;
-        }
-        .save-dc {
-            background: #ffebcd;
-            border-left: 4px solid #d2691e;
-            padding: 10px;
-            margin: 10px 0;
-            font-weight: bold;
-        }
-        .narration {
-            font-style: italic;
-            background: #f0e6d2;
-            padding: 10px;
-            margin: 10px 0;
-            border-left: 3px solid #8b7355;
-        }
-        .npc-line {
-            color: #8b4513;
-            font-weight: bold;
-            margin: 8px 0;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-            background: white;
-        }
-        th {
-            background: #8b4513;
-            color: white;
-            padding: 10px;
-            text-align: left;
-        }
-        td {
-            border: 1px solid #d4a574;
-            padding: 8px;
-        }
-        tr:nth-child(even) {
-            background: #faf8f3;
-        }
-        .stat-block {
-            background: white;
-            border: 2px solid #8b4513;
-            padding: 15px;
-            margin: 15px 0;
-            page-break-inside: avoid;
-        }
-        .stat-header {
-            background: #8b4513;
-            color: white;
-            padding: 8px;
-            margin: -15px -15px 10px -15px;
-            font-weight: bold;
-            font-size: 18px;
-        }
-        .ability-scores {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 10px;
-            margin: 10px 0;
-        }
-        .ability {
-            text-align: center;
-            background: #ffe4b5;
-            padding: 5px;
-            border: 1px solid #8b4513;
-        }
-        .warning {
-            background: #ffcccc;
-            border: 2px solid #cc0000;
-            padding: 15px;
-            margin: 15px 0;
-            font-weight: bold;
-        }
-        ul, ol {
-            margin: 10px 0 10px 20px;
-        }
-        .page-break {
-            page-break-before: always;
-        }
-        @media print {
-            body {
-                background: white;
-                padding: 0.25in;
-            }
-            .front-box, .stat-block {
-                border: 1px solid black;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dreaming Dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #d4cbb8;
+    --dim: #7a7060;
+    --bg: #08080f;
+    --card-border: rgba(255,255,255,0.06);
+
+    /* choice colours */
+    --anchor-glow:  #3a5a8a;
+    --anchor-bg:    #0d1520;
+    --anchor-fg:    #a8c4e0;
+
+    --reckoning-glow:  #6a3a8a;
+    --reckoning-bg:    #130d20;
+    --reckoning-fg:    #c4a8e0;
+
+    --hearth-glow:  #c4820a;
+    --hearth-bg:    #1a1205;
+    --hearth-fg:    #f0d090;
+
+    --void-glow:    #1a1a1a;
+    --void-bg:      #050505;
+    --void-fg:      #444444;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── STARFIELD ─────────────────────────────────────────── */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%   { opacity: 0; }
+    50%  { opacity: var(--max-opacity); }
+    100% { opacity: 0.1; }
+  }
+
+  /* ── DRIFTING EMBERS ───────────────────────────────────── */
+  .ember {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #c4820a;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift var(--drift-d) ease-in-out infinite;
+    animation-delay: var(--drift-delay);
+    opacity: 0;
+  }
+  @keyframes drift {
+    0%   { transform: translateY(100vh) translateX(0px); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-10vh) translateX(var(--drift-x)); opacity: 0; }
+  }
+
+  /* ── LAYOUT ────────────────────────────────────────────── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+    animation: pagerise 2.4s ease both;
+  }
+  @keyframes pagerise {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HEADER ────────────────────────────────────────────── */
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+    margin-bottom: 28px;
+    animation: fade 3s ease both;
+    animation-delay: 0.4s;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 400;
+    text-align: center;
+    color: #e8d5a0;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    animation: fade 3s ease both;
+    animation-delay: 0.7s;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-style: italic;
+    color: var(--dim);
+    font-size: 15px;
+    margin-bottom: 64px;
+    animation: fade 3s ease both;
+    animation-delay: 1s;
+  }
+
+  /* ── DIVIDER ───────────────────────────────────────────── */
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0;
+    animation: fade 3s ease both;
+    animation-delay: 1.2s;
+  }
+  .rule::before, .rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to var(--dir, right), transparent, rgba(196,130,10,0.4));
+  }
+  .rule::after { --dir: left; }
+  .rule-gem {
+    color: #c4820a;
+    font-size: 10px;
+  }
+
+  /* ── PROSE ─────────────────────────────────────────────── */
+  .prose {
+    font-size: 17px;
+    color: var(--ink);
+    margin-bottom: 24px;
+    animation: fade 3s ease both;
+  }
+  .prose em {
+    font-style: italic;
+    color: #c4b898;
+  }
+  .prose.delayed { animation-delay: 1.4s; }
+  .prose.delayed2 { animation-delay: 1.7s; }
+  .prose.delayed3 { animation-delay: 2.0s; }
+
+  /* ── CHOICE SECTION HEADER ─────────────────────────────── */
+  .choice-header {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+    margin: 64px 0 40px;
+    animation: fade 3s ease both;
+    animation-delay: 2.2s;
+  }
+
+  /* ── CHOICE CARDS ──────────────────────────────────────── */
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .choice {
+    position: relative;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    padding: 32px 36px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    background: var(--choice-bg);
+    overflow: hidden;
+    animation: fade 3s ease both;
+    animation-delay: var(--card-delay);
+  }
+
+  .choice::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(ellipse at 30% 50%, var(--choice-glow) 0%, transparent 70%);
+  }
+
+  .choice:hover::before,
+  .choice.selected::before {
+    opacity: 0.15;
+  }
+
+  .choice:hover,
+  .choice.selected {
+    border-color: var(--choice-glow);
+    box-shadow: 0 0 30px -10px var(--choice-glow),
+                inset 0 0 0 1px rgba(255,255,255,0.03);
+    transform: translateY(-2px);
+  }
+
+  .choice.selected {
+    box-shadow: 0 0 40px -8px var(--choice-glow),
+                inset 0 0 0 1px rgba(255,255,255,0.05);
+  }
+
+  /* ── ANCHOR (blue) ──── */
+  .choice-anchor {
+    --choice-bg: var(--anchor-bg);
+    --choice-glow: var(--anchor-glow);
+    --choice-fg: var(--anchor-fg);
+  }
+  /* ── RECKONING (purple) ─ */
+  .choice-reckoning {
+    --choice-bg: var(--reckoning-bg);
+    --choice-glow: var(--reckoning-glow);
+    --choice-fg: var(--reckoning-fg);
+  }
+  /* ── HEARTH (gold/warm) ─ */
+  .choice-hearth {
+    --choice-bg: var(--hearth-bg);
+    --choice-glow: var(--hearth-glow);
+    --choice-fg: var(--hearth-fg);
+    border-color: rgba(196,130,10,0.2);
+  }
+  .choice-hearth:hover,
+  .choice-hearth.selected {
+    box-shadow: 0 0 60px -8px #c4820a,
+                0 0 120px -20px #c4820a,
+                inset 0 0 0 1px rgba(240,208,144,0.08);
+  }
+  .choice-hearth::before {
+    background: radial-gradient(ellipse at 50% 60%, #c4820a 0%, transparent 65%);
+  }
+  /* subtle warm light spill for the hearth card */
+  .choice-hearth::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60%;
+    background: linear-gradient(to top, rgba(196,130,10,0.04), transparent);
+    pointer-events: none;
+  }
+
+  /* ── VOID (monochrome) ─ */
+  .choice-void {
+    --choice-bg: var(--void-bg);
+    --choice-glow: var(--void-glow);
+    --choice-fg: var(--void-fg);
+    border-color: rgba(255,255,255,0.02);
+    opacity: 0.5;
+    transition: all 0.6s ease;
+  }
+  .choice-void:hover,
+  .choice-void.selected {
+    opacity: 0.75;
+    border-color: rgba(255,255,255,0.06);
+    transform: none;
+    box-shadow: none;
+  }
+  .choice-void::before {
+    background: radial-gradient(ellipse at 50% 50%, rgba(60,60,60,0.3) 0%, transparent 70%);
+  }
+
+  /* ── CARD INTERNALS ─────────────────────────────────────── */
+  .choice-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--choice-fg);
+    margin-bottom: 10px;
+    opacity: 0.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  .choice-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 400;
+    color: var(--choice-fg);
+    margin-bottom: 16px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+  }
+
+  .choice-body {
+    font-size: 15.5px;
+    color: rgba(212,203,184,0.75);
+    line-height: 1.75;
+    position: relative;
+    z-index: 1;
+  }
+
+  .choice-hearth .choice-body {
+    color: rgba(240,208,144,0.8);
+  }
+
+  .choice-void .choice-title,
+  .choice-void .choice-label,
+  .choice-void .choice-body {
+    color: var(--void-fg);
+  }
+
+  /* selected indicator */
+  .choice-check {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--choice-fg);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--choice-fg);
+  }
+  .choice.selected .choice-check {
+    opacity: 1;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ── SUBMIT AREA ────────────────────────────────────────── */
+  .submit-area {
+    margin-top: 48px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all 0.5s ease;
+    pointer-events: none;
+  }
+  .submit-area.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  .submit-note {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--dim);
+    margin-bottom: 20px;
+  }
+
+  .btn-submit {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #e8d5a0;
+    background: transparent;
+    border: 1px solid rgba(232,213,160,0.3);
+    padding: 14px 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(232,213,160,0.05);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .btn-submit:hover {
+    border-color: rgba(232,213,160,0.6);
+    box-shadow: 0 0 20px -8px rgba(232,213,160,0.3);
+  }
+  .btn-submit:hover::before { opacity: 1; }
+
+  /* ── CONFIRMATION ───────────────────────────────────────── */
+  .confirmation {
+    display: none;
+    text-align: center;
+    padding: 48px 0;
+    animation: fade 1s ease both;
+  }
+  .confirmation.show { display: block; }
+
+  .confirmation-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 22px;
+    color: #e8d5a0;
+    margin-bottom: 16px;
+  }
+  .confirmation-body {
+    font-style: italic;
+    color: var(--dim);
+    font-size: 16px;
+  }
+
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  .page-footer {
+    margin-top: 100px;
+    text-align: center;
+    font-size: 12px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.2em;
+    color: rgba(100,90,80,0.4);
+    text-transform: uppercase;
+    animation: fade 4s ease both;
+    animation-delay: 3s;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── MOBILE ─────────────────────────────────────────────── */
+  @media (max-width: 520px) {
+    .wrapper { padding: 60px 20px 80px; }
+    .choice { padding: 24px 20px; }
+  }
+</style>
 </head>
 <body>
-    <h1>Session 3: The Bloody Handshake</h1>
-    
-    <div class="session-status">
-        <h3>Session Status</h3>
-        <p><strong>Party Level:</strong> 3</p>
-        <p><strong>Current State:</strong> The party is split across three locations in Sharn.</p>
-        <ul>
-            <li><strong>Ark:</strong> Wounded (reduced HP from Ogre/Bugbear beating), alone in his room at the Gilded Eye</li>
-            <li><strong>Aegis:</strong> Mid-chase with Veyra across Lower Dura rooftops, approaching the Rose of Shae Lias theater</li>
-            <li><strong>Flux & Dolor:</strong> At Morgrave Mortuary with Alrik, examining Daask bodies</li>
-        </ul>
-        <p><strong>Time:</strong> Late evening/night</p>
-        <p><strong>Immediate Threats:</strong> Kill Order on Ark (Daask/Vesha), Riedran psychic mapping (Tylona), Droaam prophecy positioning (unknown)</p>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Embers -->
+<div id="embers"></div>
+
+<div class="wrapper">
+
+  <p class="eyebrow">The Fractured Orrery &nbsp;·&nbsp; A Message for Ark</p>
+
+  <h1>The Dreaming Dark</h1>
+  <p class="subtitle">Something is waiting in the space between sleep and waking.</p>
+
+  <div class="rule"><span class="rule-gem">◆</span></div>
+
+  <p class="prose delayed">
+    You are not where you were. The ship is gone. The cold is gone.
+    There is no sound except something vast and patient, breathing
+    just below the edge of hearing.
+  </p>
+
+  <p class="prose delayed2">
+    You have been here before. Every night since Sharn. The difference
+    is that tonight something is <em>watching back</em> — and somewhere
+    far away, in the waking world, your companions are trying to reach you.
+  </p>
+
+  <p class="prose delayed3">
+    The dark offers you four doors. Only you know which one is yours.
+  </p>
+
+  <p class="choice-header">Choose your path</p>
+
+  <div class="choices" id="choices">
+
+    <!-- CHOICE 1: THE ANCHOR -->
+    <div class="choice choice-anchor" data-value="The Anchor" style="--card-delay: 2.4s" onclick="selectChoice(this)">
+      <div class="choice-check">✦</div>
+      <div class="choice-label">I &nbsp;·&nbsp; The Anchor</div>
+      <div class="choice-title">Hold onto the pain</div>
+      <div class="choice-body">
+        The warmth wants you to let go. Don't. Press into the things that
+        hurt — the faces you remember wrong, the sound of a name that doesn't
+        belong to this world, the particular cold of a Faerûnian winter.
+        Let it cut. It means you're still you.
+        Stay in the wound. The wound is real.
+        The wound is yours.
+      </div>
     </div>
 
-    <h2>Front 1: The Skyline Gauntlet (Aegis)</h2>
-    
-    <div class="front-box">
-        <p><strong>Location:</strong> Rooftops above the Rose of Shae Lias Theater, Lower Dura</p>
-        <p><strong>NPC:</strong> Veyra (Changeling operative, Droaam accent, professional assassin)</p>
-        <p><strong>Goal:</strong> Pursue Veyra and uncover the truth about the threat to Ark</p>
-        
-        <h3>Skill Challenge: 3 Successes Before 2 Failures</h3>
-        
-        <p><strong>Round 1: The Syrania Leap</strong></p>
-        <ul>
-            <li><strong>Challenge:</strong> Cross massive gap in Syrania Manifest Zone (fluctuating gravity)</li>
-            <li><strong>Primary Skills:</strong> Athletics or Acrobatics</li>
-            <li><strong>Aegis Advantage:</strong> Soulknife mobility, veteran training with verticality</li>
-            <li><strong>Failure Consequence:</strong> 1d6 bludgeoning damage from rough landing on rusted catwalk</li>
-        </ul>
-        
-        <p><strong>Round 2: The Crowded Cogs</strong></p>
-        <ul>
-            <li><strong>Challenge:</strong> Track Veyra through suspended goblin market chaos</li>
-            <li><strong>Primary Skills:</strong> Perception or Insight</li>
-            <li><strong>Aegis Advantage:</strong> House Thuranni training (spot "professional" gait among amateurs)</li>
-            <li><strong>Failure Consequence:</strong> Veyra sets trap (gains positional advantage or plants distraction)</li>
-        </ul>
-        
-        <p><strong>Round 3: The Mirror of Guilt</strong></p>
-        <div class="save-dc">
-            Wisdom Save DC 15 - Resist Trauma Shift
-        </div>
-        
-        <div class="narration">
-            "She stops on the ledge. The rain catches her form mid-change. Young—conscription age. Cyran armor that hasn't been properly fitted yet. The kind of soldier who got handed a weapon three weeks ago and told which tower to defend. The kind your unit killed by the dozen when Thuranni needed to destabilize Cyran command structures. You don't know this one's name. You never did."
-        </div>
-        
-        <div class="npc-line">
-            Veyra's Line: "Do you remember their names? Or did you stop asking after the first dozen?"
-        </div>
-        
-        <p><strong>Success:</strong> Aegis sees through the Changeling mimicry (proportions aren't quite right—she's never actually seen a Cyran conscript up close). Recognizes this as professional tactic. Maintains pursuit, lands cleanly on theater roof.</p>
-        
-        <p><strong>Failure:</strong> Stunned by recognition of systemic complicity until start of next turn. Crashes through skylight into theater foyer, taking 1d10 bludgeoning damage. Surrounded by petrified statues (Vesha's victims—soldiers, workers).</p>
-        
-        <h3>After the Challenge</h3>
-        
-        <p><strong>If Aegis Succeeds (Corners Veyra):</strong></p>
-        <div class="npc-line">
-            Veyra (drops disguise): "You passed. Most don't see through grief that quickly. Now—do you want to waste time killing me, or do you want to know why the Riedrans are in your friend's room right now?"
-        </div>
-        
-        <p><strong>If Aegis Fails (Theater Crash):</strong></p>
-        <p>Veyra watches from above through broken skylight. Option to continue conversation from advantage position, or escape while he's recovering. Party choice determines next steps.</p>
+    <!-- CHOICE 2: THE RECKONING -->
+    <div class="choice choice-reckoning" data-value="The Reckoning" style="--card-delay: 2.7s" onclick="selectChoice(this)">
+      <div class="choice-check">✦</div>
+      <div class="choice-label">II &nbsp;·&nbsp; The Reckoning</div>
+      <div class="choice-title">Look at what you're carrying</div>
+      <div class="choice-body">
+        You have never looked directly at the thing inside you. Not once.
+        You've felt it pulling. You've felt it ache. You've woken from
+        dreams that weren't yours with someone else's homesickness in your chest.
+        Stop turning away from it.
+        Turn around. Look.
+        Whatever it is — it came with you. Maybe it deserves to be seen.
+      </div>
     </div>
 
-    <div class="page-break"></div>
-
-    <h2>Front 2: The Psychic Siphon (Ark)</h2>
-    
-    <div class="front-box">
-        <p><strong>Location:</strong> Ark's room at the Gilded Eye Hotel</p>
-        <p><strong>NPC:</strong> Ambassador Tylona (Inspired, "very attractive," radiates calm, Riedran authority)</p>
-        <p><strong>Threat:</strong> Tylona has bypassed hotel security to map the "Anomaly's" dreams</p>
-        
-        <h3>The Dream</h3>
-        <div class="narration">
-            Ark dreams of Sunset Vale. Thirteen moons hang perfect in the sky. The farm. His family. Peace. Everything is exactly as he remembers—too perfect. Then he smells it: clinical soap mixing with the scent of wheat fields.
-        </div>
-        
-        <div class="save-dc">
-            Wisdom Save DC 13 - Wake Before Mapping Completes
-        </div>
-        
-        <h3>Outcomes</h3>
-        
-        <p><strong>Success (Ark Wakes):</strong></p>
-        <ul>
-            <li>Ark forces himself awake before Tylona completes the mapping</li>
-            <li>Sees Tylona sitting calmly in chair beside his bed</li>
-            <li>Jade Sentira Focus glowing in her hand (not yet placed)</li>
-        </ul>
-        
-        <div class="npc-line">
-            Tylona: "Forgive the intrusion. I heard you were injured. The Unity takes care of its... potential allies."
-        </div>
-        
-        <p><strong>Ark's Options:</strong></p>
-        <ul>
-            <li>Demand she leave (asserts boundary, risks diplomatic incident)</li>
-            <li>Ask what she wants (opens negotiation)</li>
-            <li>Feign injury (gather intel, vulnerable position)</li>
-            <li>Attack (extremely risky given wounded condition)</li>
-        </ul>
-        
-        <p><strong>Failure (Mapping Completes):</strong></p>
-        <ul>
-            <li>Dream deepens, becomes impossibly perfect</li>
-            <li>Tylona places Jade Focus on nightstand</li>
-            <li>Completes psychic mapping (learns about thirteen moons, Sunset Vale, desire for belonging)</li>
-            <li>Leaves before Ark wakes</li>
-            <li><strong>Mechanical Consequence:</strong> Disadvantage on Wisdom saves vs. Riedran enchantment for 24 hours</li>
-        </ul>
-        
-        <p><strong>When Ark wakes later:</strong> Focus still glowing faintly on nightstand, feels strange, dream felt too perfect.</p>
-        
-        <div class="warning">
-            <strong>Tylona Combat Note:</strong> If Ark attacks, Tylona is CR 8+ Inspired with psychic abilities. She will defend herself with Ego Whip or Mind Thrust, then leave. This is NOT a winnable fight for a level 3 character. She's more interested in studying him than killing him.
-        </div>
+    <!-- CHOICE 3: THE HEARTH — the tempting wrong one -->
+    <div class="choice choice-hearth" data-value="The Hearth" style="--card-delay: 3.0s" onclick="selectChoice(this)">
+      <div class="choice-check">✦</div>
+      <div class="choice-label">III &nbsp;·&nbsp; The Hearth</div>
+      <div class="choice-title">She found a way home</div>
+      <div class="choice-body">
+        The field is exactly right. The light is exactly right. The smell
+        of turned earth in the morning, the fence line you could walk
+        blindfolded, the sound of your name spoken by someone who knew it
+        before you did.<br><br>
+        Ambassador Tylona is standing at the gate. Her voice is careful
+        and kind, the same as it always was. She says she found it —
+        the way back. She says all you have to do is walk toward her.
+        Your family is already inside.<br><br>
+        <em>She's smiling. She's always been kind to you.<br>
+        The warmth moves through you like coming indoors.</em>
+      </div>
     </div>
 
-    <div class="page-break"></div>
-
-    <h2>Front 3: The Mortuary Sacrament (Flux & Dolor)</h2>
-    
-    <div class="front-box">
-        <p><strong>Location:</strong> Morgrave University Mortuary</p>
-        <p><strong>NPC:</strong> Alrik (Warforged mortician, clinical, detached, helpful)</p>
-        
-        <h3>The Discovery</h3>
-        
-        <p><strong>Alrik examines the Bugbear bodies:</strong></p>
-        <div class="npc-line">
-            "Necrotically active compounds in the blood. These operatives were already dying before you killed them."
-        </div>
-        
-        <p><strong>The Toxin: Chronotoxin</strong></p>
-        <ul>
-            <li>Project Finality (restricted House Cannith research from the Last War)</li>
-            <li>Self-administered before the mission (6-8 hours before death)</li>
-            <li>Creates cellular temporal displacement</li>
-            <li><strong>Purpose:</strong> Dead man's switch—captured operatives die before talking</li>
-        </ul>
-        
-        <p><strong>The Signature:</strong></p>
-        <ul>
-            <li>Kill Order on Ark signed with "V of Mirrors"</li>
-            <li><strong>Alrik identifies:</strong> Vesha, Medusa underboss operating from Lower Dura (Rose of Shae Lias area)</li>
-        </ul>
-        
-        <div class="npc-line">
-            Alrik: "She controls the antidote. Absolute loyalty through biochemical dependence. Vesha treats everyone like disposable meat—doesn't matter if you're Droaam-born, Sharn-born, goblin, human. You're just a tool she poisons to keep loyal."
-        </div>
-        
-        <h3>The Alchemical Equation</h3>
-        
-        <p><strong>Flux finds crude field manual on Ogre with equation:</strong></p>
-        
-        <p><strong>Yield:</strong> Y = |V · A|</p>
-        <ul>
-            <li>V (Volatility) = 8 (spirit-energy from planar residue in corpses)</li>
-            <li>A (Anchor) = 4 (Cannith stabilizer signature in toxin structure)</li>
-            <li><strong>Current Potential Yield:</strong> 32 units of antidote/toxin</li>
-        </ul>
-        
-        <p><strong>Stability:</strong> S = (V · A) - (C + X)</p>
-        <ul>
-            <li><strong>Goal:</strong> S = 0 (perfect stability, no explosion)</li>
-            <li>C (Containment) = 12 (fixed value from Daask log stabilizers)</li>
-            <li>X (Catalyst) = Variable Flux must provide</li>
-            <li><strong>Required for Stability:</strong> X = 20 (since 32 - 12 = 20)</li>
-        </ul>
-        
-        <h3>Catalyst Reference Table</h3>
-        
-        <table>
-            <tr>
-                <th>Catalyst Item</th>
-                <th>X Value</th>
-                <th>Resource Cost</th>
-            </tr>
-            <tr>
-                <td>Sentira Shard (Joy)</td>
-                <td>+10</td>
-                <td>Consumes shard; Ark feels psychic emptiness</td>
-            </tr>
-            <tr>
-                <td>Sentira Shard (Grief)</td>
-                <td>+6</td>
-                <td>Consumes shard; intensifies Dolor's visions</td>
-            </tr>
-            <tr>
-                <td>Riedran Jade Dust</td>
-                <td>+4</td>
-                <td>From Ark's focus; leaves Riedran signature on batch</td>
-            </tr>
-            <tr>
-                <td>Gnoll Ear (Dried)</td>
-                <td>+3</td>
-                <td>Consumed from Session 1 harvest</td>
-            </tr>
-            <tr>
-                <td>Blood of the Penitent</td>
-                <td>+2 per donation</td>
-                <td>Dolor takes 1d4 necrotic damage per donation</td>
-            </tr>
-        </table>
-        
-        <h3>Throttling Option (Advanced)</h3>
-        
-        <p>Flux can attempt Intelligence (Alchemist's Supplies) check to reduce V or A variables:</p>
-        <ul>
-            <li><strong>Success:</strong> Lowers yield but makes synthesis safer (e.g., V=4 → Yield=16, only needs X=4)</li>
-            <li><strong>Failure:</strong> Variables stay at 8/4. If insufficient catalyst provided → S ≠ 0 → explosion (2d6 force damage to all in laboratory)</li>
-        </ul>
-        
-        <h3>Flux's Choice</h3>
-        
-        <ol>
-            <li><strong>High Yield Path:</strong> Accept V=8, A=4, provide X=20 (likely requires multiple Blood of Penitent donations)</li>
-            <li><strong>Throttle Path:</strong> Attempt to reduce variables, risk explosion if failed</li>
-            <li><strong>Delay/Alternative:</strong> Don't synthesize now, pursue other options (capture Vesha for antidote, find original Cannith research, accept limited preparedness)</li>
-        </ol>
-        
-        <h3>If Flux Proceeds: Dolor's Sacrament</h3>
-        
-        <div class="npc-line">
-            Dolor (calm): "How much blood do you need?"
-        </div>
-        
-        <p><strong>The Ritual (Per Donation):</strong></p>
-        <ul>
-            <li>Alrik prepares incision site</li>
-            <li>Dolor's dragonmark (Mark of Finding, violet variant) flares</li>
-            <li>Dolor takes 1d4 necrotic damage</li>
-            <li>Dolor makes endurance check (Constitution or Wisdom—DM choice)</li>
-        </ul>
-        
-        <h3>Dolor's Pain Progression (Roll-Dependent)</h3>
-        
-        <p><strong>Low Roll (Below 10) - First Donations:</strong></p>
-        <div class="narration">
-            The necrotic burn spreads from the incision. Not just pain—images. Cannith laboratories. Prisoners strapped to tables. The same toxin eating through their cells. Screaming. Thrashing. Flesh blackening from the inside. He can see them. Feel what they felt. The terror of your own body becoming foreign.
-        </div>
-        <div class="npc-line">
-            Dolor (struggling, voice tight): "I see them. The ones they tested on. I feel... what they felt. Agonia... please... let this mean something..."
-        </div>
-        
-        <p><strong>Medium Roll (10-17) - Processing:</strong></p>
-        <div class="narration">
-            The visions continue but Dolor starts processing them theologically. The pain is real but he's choosing to continue.
-        </div>
-        <div class="npc-line">
-            Dolor (breathing hard, steadier): "They screamed because they didn't understand. They thought it was happening to them. But it's not. It's just... truth. The body, showing what it is."
-        </div>
-        
-        <p><strong>High Roll (18+) - Transcendence:</strong></p>
-        <div class="narration">
-            The pain transforms. The visions of test subjects don't stop—they join him. Not as horror, but as shared witness. The dragonmark blooms violet, spreading up his arm.
-        </div>
-        <div class="npc-line">
-            Dolor (ecstatic, tears mixing with blood): "I understand now. They weren't being destroyed. They were being shown. Agonia doesn't take anything. She removes the blindness. They're here with me now. We're all praying to her."
-        </div>
-        
-        <h3>Alrik's Observations</h3>
-        
-        <p><strong>After Donation 1:</strong> "Your friend is experiencing significant distress. I can stop this."</p>
-        <p><strong>After Donation 2:</strong> "He's processing the trauma differently now. Theological framework, perhaps."</p>
-        <p><strong>After Donation 3+:</strong> "I don't understand what I'm witnessing. This isn't pain tolerance. This is transformation."</p>
-        <p><strong>If High Rolls:</strong> "In all my centuries of mortuary work, I've never seen someone achieve rapture through necrotic toxin exposure."</p>
-        
-        <p><strong>Flux's Choice After Each Donation:</strong></p>
-        <ul>
-            <li>Continue (more catalyst, watches Dolor suffer/transcend)</li>
-            <li>Stop (preserves Dolor, might not have enough antidote)</li>
-            <li>Intervene (comfort/help, might break Dolor's focus)</li>
-        </ul>
+    <!-- CHOICE 4: THE VOID — exit option -->
+    <div class="choice choice-void" data-value="The Void" style="--card-delay: 3.3s" onclick="selectChoice(this)">
+      <div class="choice-check">✦</div>
+      <div class="choice-label">IV &nbsp;·&nbsp; The Void</div>
+      <div class="choice-title">Stop holding on</div>
+      <div class="choice-body">
+        There is a fifth direction.
+        Not forward. Not back. Not toward the warmth or away from it.
+        There is something beneath all of it — darker than the dark,
+        quieter than the silence — that has been there since the beginning.
+        You have been avoiding it.
+        You don't have to anymore.
+      </div>
     </div>
 
-    <div class="page-break"></div>
+  </div>
 
-    <h2>Convergence: The Gilded Eye</h2>
-    
-    <div class="front-box">
-        <p><strong>Location:</strong> Ark's room at the Gilded Eye Hotel</p>
-        <p><strong>Travel Time:</strong> Negligible (party takes cabs liberally)</p>
-        
-        <h3>Convergence Sequence</h3>
-        
-        <p><strong>As Front 3 concludes:</strong></p>
-        <div class="npc-line">
-            Alrik (as Flux caps final vial): "Your friend at the hotel—the one with the Kill Order. If Vesha's cell failed, she'll escalate. You should move quickly."
-        </div>
-        
-        <p><strong>Flux and Dolor take a cab to the Gilded Eye.</strong></p>
-        <ul>
-            <li>Dolor is pale, bleeding through bandages, but conscious</li>
-            <li>Flux has vials of Chronotoxin antidote (quantity depends on synthesis choices)</li>
-            <li>Brief moment to process what happened in the mortuary</li>
-        </ul>
-        
-        <p><strong>Aegis arrives</strong> (via rooftops or cab, depending on Front 1 outcome)</p>
-        
-        <h3>The Revelation</h3>
-        
-        <p><strong>Aegis (bleeding, agitated):</strong> "We need to move. A changeling operative just—"</p>
-        
-        <p><strong>Dolor (arriving with Flux, pale from blood loss):</strong> "What happened to you?"</p>
-        
-        <p><strong>Aegis:</strong> "Veyra. She led me across the rooftops, shifted into a dead soldier, warned me the Riedrans are coming for Ark."</p>
-        
-        <p><strong>Dolor (genuinely confused):</strong> "Veyra attacked you? She was assigned to guard me during the missal delivery. Why would she—"</p>
-        
-        <p><strong>Aegis (sharp):</strong> "Guard you? She's a professional killer working Daask territory. She knew about Vesha, the theater, everything."</p>
-        
-        <p><strong>Dolor:</strong> "I didn't know. The Daughters sent her with me. I thought—"</p>
-        
-        <p><strong>Flux (cutting through):</strong> "It doesn't matter what anyone thought. Ark has two factions hunting him and we're all bleeding. Focus."</p>
-        
-        <h3>Dolor's Incomplete Information (DM Note)</h3>
-        
-        <div class="warning">
-            <strong>Important:</strong> Dolor genuinely does not know about Veyra's activities. From his perspective:
-            <ul>
-                <li>Veyra was a changeling assigned to guard/escort him during Droaam missal delivery</li>
-                <li>He has no knowledge of her psychological warfare on Aegis</li>
-                <li>He doesn't know she's operating on separate Droaam prophecy orders</li>
-                <li>This creates immediate party tension—Aegis might not trust Dolor</li>
-                <li>Dolor realizes he's been operating blind to the Daughters' larger plans</li>
-            </ul>
-        </div>
-        
-        <h3>Immediate Threats on the Table</h3>
-        
-        <ol>
-            <li><strong>Daask (Vesha):</strong> Kill Order on Ark, will send reinforcements</li>
-            <li><strong>Riedrans (Tylona):</strong> Psychic mapping complete or interrupted, interest escalating</li>
-            <li><strong>Droaam (The Daughters):</strong> Prophecy-driven positioning of Veyra and Dolor around Ark for unknown reasons</li>
-        </ol>
-        
-        <h3>Resources Available</h3>
-        
-        <ul>
-            <li>Chronotoxin antidote (quantity depends on Flux's synthesis)</li>
-            <li>Veyra's intel (if Aegis extracted any useful information)</li>
-            <li>Tylona's Jade Focus (might still be in room if Ark failed save)</li>
-            <li>Knowledge of Vesha's location (Rose of Shae Lias area)</li>
-        </ul>
-        
-        <h3>Session Closing Question</h3>
-        
-        <div class="narration">
-            "You're all here. Ark is wounded. Daask wants him dead. The Riedrans want him turned. And somewhere in this city, the Daughters of Sora Kell saw all of this coming and positioned two of you here for reasons you don't fully understand yet. What's the plan?"
-        </div>
-    </div>
+  <!-- Submit -->
+  <div class="submit-area" id="submitArea">
+    <p class="submit-note">There is no going back from this.</p>
+    <button class="btn-submit" onclick="submitChoice()">Enter the Dark</button>
+  </div>
 
-    <div class="page-break"></div>
+  <div class="page-footer">The Fractured Orrery &nbsp;·&nbsp; Session Five</div>
 
-    <h2>Stat Blocks</h2>
+</div>
 
-    <div class="stat-block">
-        <div class="stat-header">Veyra - Changeling Assassin (CR 3)</div>
-        <p><strong>Medium Humanoid (Changeling), Neutral</strong></p>
-        <p><strong>Armor Class:</strong> 15 (leather armor)<br>
-        <strong>Hit Points:</strong> 52 (8d8 + 16)<br>
-        <strong>Speed:</strong> 30 ft., climb 30 ft.</p>
-        
-        <div class="ability-scores">
-            <div class="ability"><strong>STR</strong><br>10 (+0)</div>
-            <div class="ability"><strong>DEX</strong><br>18 (+4)</div>
-            <div class="ability"><strong>CON</strong><br>14 (+2)</div>
-            <div class="ability"><strong>INT</strong><br>14 (+2)</div>
-            <div class="ability"><strong>WIS</strong><br>12 (+1)</div>
-            <div class="ability"><strong>CHA</strong><br>16 (+3)</div>
-        </div>
-        
-        <p><strong>Saving Throws:</strong> Dex +6, Int +4<br>
-        <strong>Skills:</strong> Acrobatics +6, Deception +7, Insight +5, Perception +3, Stealth +8<br>
-        <strong>Senses:</strong> passive Perception 13<br>
-        <strong>Languages:</strong> Common, Goblin, Riedran, Infernal<br>
-        <strong>Challenge:</strong> 3 (700 XP)</p>
-        
-        <p><strong>Shapechanger.</strong> As an action, Veyra can polymorph into any humanoid of her size she has seen, or back into her true form. Her statistics are the same in each form. Any equipment she is wearing or carrying isn't transformed.</p>
-        
-        <p><strong>Assassinate.</strong> During her first turn, Veyra has advantage on attack rolls against any creature that hasn't taken a turn. Any hit she scores against a surprised creature is a critical hit.</p>
-        
-        <p><strong>Sneak Attack (1/Turn).</strong> Veyra deals an extra 14 (4d6) damage when she hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Veyra that isn't incapacitated and Veyra doesn't have disadvantage on the attack roll.</p>
-        
-        <p><strong>Cunning Action.</strong> On each of her turns, Veyra can use a bonus action to take the Dash, Disengage, or Hide action.</p>
-        
-        <p><strong>Professional's Exit.</strong> If reduced below half HP (26), Veyra will use Cunning Action to Disengage and escape via rooftops/shadows rather than fight to the death.</p>
-        
-        <h3>Actions</h3>
-        
-        <p><strong>Multiattack.</strong> Veyra makes two shortsword attacks.</p>
-        
-        <p><strong>Shortsword.</strong> <em>Melee Weapon Attack:</em> +6 to hit, reach 5 ft., one target. <em>Hit:</em> 7 (1d6 + 4) piercing damage.</p>
-        
-        <p><strong>Hand Crossbow.</strong> <em>Ranged Weapon Attack:</em> +6 to hit, range 30/120 ft., one target. <em>Hit:</em> 7 (1d6 + 4) piercing damage.</p>
-        
-        <p><strong>Trauma Shift (Recharge 5-6).</strong> Veyra shifts into a psychologically relevant form (requires minimal intel about target). Target must make DC 13 Wisdom saving throw or have disadvantage on attack rolls against Veyra until the end of their next turn as they process the vision.</p>
-        
-        <h3>Tactics</h3>
-        <ul>
-            <li>Prefers ambush and terrain advantage</li>
-            <li>Uses Shapechanger mid-combat to break line of sight/create confusion</li>
-            <li>Trauma Shift against emotionally vulnerable targets</li>
-            <li>Not a stand-up fighter—escapes if cornered at low HP</li>
-            <li>Carries basic poison (no Chronotoxin—she's not Vesha's crew)</li>
-        </ul>
-        
-        <p><strong>Accent:</strong> Droaam (lived there long enough it's genuine, not fake)</p>
-    </div>
+<script>
+  // ── STARS ─────────────────────────────────────────────────
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 180; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 1.8 + 0.4;
+    s.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --d: ${4 + Math.random() * 8}s;
+      --delay: ${Math.random() * 8}s;
+      --max-opacity: ${0.2 + Math.random() * 0.6};
+    `;
+    starsEl.appendChild(s);
+  }
 
-    <div class="stat-block">
-        <div class="stat-header">Daask Reinforcements (Session 2 Stats)</div>
-        
-        <p><strong>Bugbear</strong> - CR 1, AC 16, HP 27, +4 to hit, 2d8+2 damage with morningstar</p>
-        <p><strong>Gnoll</strong> - CR 1/2, AC 15, HP 22, +4 to hit, 1d8+2 damage with spear, Rampage ability</p>
-        <p><strong>Goblin</strong> - CR 1/4, AC 15, HP 7, +4 to hit, 1d6+2 damage with scimitar, Nimble Escape</p>
-        <p><strong>Ogre</strong> - CR 2, AC 11, HP 59, +6 to hit, 2d8+4 damage with greatclub</p>
-        
-        <p><strong>Note:</strong> Standard Monster Manual stats. Use if Vesha sends backup to the Gilded Eye.</p>
-    </div>
+  // ── EMBERS ────────────────────────────────────────────────
+  const embersEl = document.getElementById('embers');
+  for (let i = 0; i < 18; i++) {
+    const e = document.createElement('div');
+    e.className = 'ember';
+    e.style.cssText = `
+      left: ${Math.random() * 100}%;
+      --drift-d: ${12 + Math.random() * 16}s;
+      --drift-delay: ${Math.random() * 16}s;
+      --drift-x: ${(Math.random() - 0.5) * 120}px;
+    `;
+    embersEl.appendChild(e);
+  }
 
-    <div class="stat-block warning">
-        <div class="stat-header">Ambassador Tylona - Inspired (CR 8) - REFERENCE ONLY</div>
-        
-        <p><strong>DO NOT ENGAGE.</strong> Tylona is not intended as a Session 3 combat encounter. She is CR 8+ with psychic abilities far beyond party capabilities.</p>
-        
-        <p><strong>If Attacked:</strong></p>
-        <ul>
-            <li>AC 15 (unarmored defense via psychic shield)</li>
-            <li>HP ~90</li>
-            <li>Legendary Resistance (3/day)</li>
-            <li><strong>Ego Whip:</strong> DC 15 Wis save or 4d8 psychic damage + stunned until end of next turn</li>
-            <li><strong>Mind Thrust:</strong> +8 to hit, 3d10 psychic damage, push 10 feet</li>
-            <li><strong>Dominate Person:</strong> DC 15 Wis save or charmed for 1 minute</li>
-        </ul>
-        
-        <p><strong>Tactics If Forced:</strong> Defends with Ego Whip to stun attacker, then leaves immediately. More interested in studying Ark than killing party. Will not fight to the death—has diplomatic immunity and political leverage.</p>
-        
-        <p><strong>Narrative Goal:</strong> Establish her as dangerous but not immediately hostile. She wants Ark turned, not dead.</p>
-    </div>
+  // ── CHOICE LOGIC ──────────────────────────────────────────
+  let selected = null;
 
-    <div class="stat-block">
-        <div class="stat-header">Alrik - Warforged Mortician (Non-Combatant)</div>
-        
-        <p><strong>Medium Construct, Lawful Neutral</strong></p>
-        <p><strong>AC:</strong> 16 (natural armor), <strong>HP:</strong> 30, <strong>Speed:</strong> 30 ft.</p>
-        
-        <p><strong>Skills:</strong> Medicine +6, Investigation +5, History +5<br>
-        <strong>Senses:</strong> Darkvision 60 ft., passive Perception 12</p>
-        
-        <p><strong>Role:</strong> Information provider, clinical observer, mortuary services<br>
-        <strong>Combat:</strong> Will not fight unless directly attacked. If forced, uses Slam (+4 to hit, 1d6+2 damage) and attempts to flee.</p>
-        
-        <p><strong>Personality:</strong> Clinical, detached, helpful without judgment. Fascinated by unusual deaths and alchemical phenomena. Centuries of experience make him unsurprised by most horrors.</p>
-    </div>
+  function selectChoice(el) {
+    document.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selected = el.dataset.value;
+    document.getElementById('submitArea').classList.add('visible');
+  }
 
-    <div class="stat-block">
-        <div class="stat-header">Vesha - Medusa Underboss (CR 6) - BOSS TIER</div>
-        
-        <p><strong>Medium Monstrosity, Neutral Evil</strong></p>
-        <p><strong>Armor Class:</strong> 15 (natural armor)<br>
-        <strong>Hit Points:</strong> 127 (17d8 + 51)<br>
-        <strong>Speed:</strong> 30 ft.</p>
-        
-        <div class="ability-scores">
-            <div class="ability"><strong>STR</strong><br>10 (+0)</div>
-            <div class="ability"><strong>DEX</strong><br>15 (+2)</div>
-            <div class="ability"><strong>CON</strong><br>16 (+3)</div>
-            <div class="ability"><strong>INT</strong><br>12 (+1)</div>
-            <div class="ability"><strong>WIS</strong><br>13 (+1)</div>
-            <div class="ability"><strong>CHA</strong><br>15 (+2)</div>
-        </div>
-        
-        <p><strong>Skills:</strong> Deception +5, Insight +4, Perception +4, Stealth +5<br>
-        <strong>Senses:</strong> Darkvision 60 ft., passive Perception 14<br>
-        <strong>Languages:</strong> Common, Goblin, Infernal<br>
-        <strong>Challenge:</strong> 6 (2,300 XP)</p>
-        
-        <p><strong>Petrifying Gaze.</strong> When a creature that can see Vesha's eyes starts its turn within 30 feet of her, Vesha can force it to make a DC 14 Constitution saving throw if Vesha isn't incapacitated and can see the creature. On a failed save, the creature magically begins to turn to stone and is restrained. It must repeat the saving throw at the end of its next turn. On a success, the effect ends. On a failure, the creature is petrified until freed by greater restoration or similar magic.</p>
-        
-        <p><strong>Chronotoxin Arsenal.</strong> Vesha has access to Chronotoxin-coated weapons. Targets hit must make DC 13 Constitution save or take 2d6 necrotic damage at the start of each turn for 1 minute (can repeat save each turn to end). On a failed save by 5 or more, target is also paralyzed for 1 round as temporal displacement affects their nervous system.</p>
-        
-        <h3>Actions</h3>
-        
-        <p><strong>Multiattack.</strong> Vesha makes either three melee attacks (one with her snake hair and two with her shortsword) or two ranged attacks with her longbow.</p>
-        
-        <p><strong>Snake Hair.</strong> <em>Melee Weapon Attack:</em> +5 to hit, reach 5 ft., one creature. <em>Hit:</em> 4 (1d4 + 2) piercing damage plus 14 (4d6) poison damage.</p>
-        
-        <p><strong>Shortsword.</strong> <em>Melee Weapon Attack:</em> +5 to hit, reach 5 ft., one target. <em>Hit:</em> 5 (1d6 + 2) piercing damage.</p>
-        
-        <p><strong>Longbow.</strong> <em>Ranged Weapon Attack:</em> +5 to hit, range 150/600 ft., one target. <em>Hit:</em> 6 (1d8 + 2) piercing damage plus poison or Chronotoxin (if coated).</p>
-        
-        <h3>Tactics</h3>
-        <ul>
-            <li>Uses Petrifying Gaze as primary control tool</li>
-            <li>Reserves Chronotoxin for targets who resist petrification</li>
-            <li>Treats operatives as disposable (already poisoned with dead man's switch)</li>
-            <li>If cornered, will sacrifice minions to escape</li>
-            <li>Operates from Rose of Shae Lias theater surrounded by petrified victims</li>
-        </ul>
-        
-        <p><strong>Narrative Note:</strong> Vesha represents Daask corruption—using Droaam connections for pure profit, treating everyone (including monsters) as disposable tools. She's hated even by other Daask operatives like Veyra.</p>
-        
-        <p><strong>If Veyra Gets Opportunity:</strong> May assassinate Vesha mid-encounter with line: "The Daughters don't need her."</p>
-    </div>
+  // ── SUBMIT ────────────────────────────────────────────────
+  const OUTCOME_PAGES = {
+    'The Anchor':    'outcome_anchor.html',
+    'The Reckoning': 'outcome_reckoning.html',
+    'The Hearth':    'outcome_hearth.html',
+    'The Void':      'outcome_void.html',
+  };
 
-    <div class="stat-block">
-        <div class="stat-header">Gilded Eye Security / Brelish Watch (CR 1/8 each)</div>
-        
-        <p><strong>Guard</strong> - AC 16 (chain shirt, shield), HP 11, +3 to hit, 1d8+1 damage with spear<br>
-        <strong>Skills:</strong> Perception +2<br>
-        <strong>Role:</strong> Hotel security or city watch if combat gets loud</p>
-        
-        <p><strong>Tactics:</strong> Will attempt to break up fights, call for backup. Not equipped to handle supernatural threats. Primarily narrative complication if party causes public disturbance.</p>
-    </div>
-
-    <div class="page-break"></div>
-
-    <h2>NPC Quick Reference</h2>
-
-    <div class="front-box">
-        <h3>Veyra</h3>
-        <p><strong>Voice:</strong> Droaam accent (genuine), professional, matter-of-fact<br>
-        <strong>Motivation:</strong> Following Daughters' prophecy because empirical evidence proves it works<br>
-        <strong>Key Philosophy:</strong> "I chose who I work for. The Daughters keep their promises. Sharn never did."</p>
-        
-        <p><strong>Key Lines:</strong></p>
-        <ul>
-            <li>"Do you remember their names? Or did you stop asking after the first dozen?"</li>
-            <li>"We're both killers, Aegis. I just admit what I am."</li>
-            <li>"The Daughters don't need her." (if killing Vesha)</li>
-        </ul>
-        
-        <h3>Tylona</h3>
-        <p><strong>Voice:</strong> Calm, warm, radiates certainty and safety<br>
-        <strong>Motivation:</strong> Convert/capture Ark for his anomaly (thirteen moons)<br>
-        <strong>Key Philosophy:</strong> The Unity is inevitable; resistance only causes suffering</p>
-        
-        <p><strong>Key Lines:</strong></p>
-        <ul>
-            <li>"Forgive the intrusion. The Unity takes care of its... potential allies."</li>
-            <li>"You're stronger than you appear, Ark. Most would have stayed in that beautiful dream."</li>
-            <li>(If caught) "What... are you?" (genuine surprise at Ark's nature)</li>
-        </ul>
-        
-        <h3>Alrik</h3>
-        <p><strong>Voice:</strong> Clinical, measured, centuries-old detachment<br>
-        <strong>Motivation:</strong> Pursue knowledge, document unusual deaths<br>
-        <strong>Key Philosophy:</strong> Death is data; emotion clouds analysis</p>
-        
-        <p><strong>Key Lines:</strong></p>
-        <ul>
-            <li>"These operatives were already dying before you killed them."</li>
-            <li>"Your friend isn't suffering. He's... communing."</li>
-            <li>"In all my centuries, I've never seen someone achieve rapture through necrotic toxin exposure."</li>
-        </ul>
-        
-        <h3>Dolor</h3>
-        <p><strong>Voice:</strong> Calm even in pain, reverent when discussing Agonia<br>
-        <strong>Motivation:</strong> Serve Agonia through truth revealed in suffering<br>
-        <strong>Key Philosophy:</strong> Pain is sacred language; the body doesn't lie</p>
-        
-        <p><strong>Key Lines (During Donations):</strong></p>
-        <ul>
-            <li>(Low roll) "I see them. The ones who died. I feel what they felt. Agonia... let this mean something..."</li>
-            <li>(Medium roll) "They screamed because they didn't understand. But the pain was true."</li>
-            <li>(High roll) "Agonia doesn't take anything. She removes the blindness. They're here with me now."</li>
-        </ul>
-        
-        <h3>Vesha (If Encountered)</h3>
-        <p><strong>Voice:</strong> Cold, dismissive, views everyone as tools<br>
-        <strong>Motivation:</strong> Profit and power through Daask operations<br>
-        <strong>Key Philosophy:</strong> Loyalty through fear and chemistry; everyone is disposable</p>
-        
-        <p><strong>Not Present Session 3</strong> unless party actively hunts her at Rose of Shae Lias.</p>
-    </div>
-
-    <div class="front-box">
-        <h3>Session Prep Checklist</h3>
-        <ul>
-            <li>☐ Review three fronts (Aegis, Ark, Flux/Dolor)</li>
-            <li>☐ Prep initiative tracker for potential Veyra combat</li>
-            <li>☐ Have Dolor's donation tracking ready (damage, endurance rolls)</li>
-            <li>☐ Prepare Catalyst Reference Table for easy player access</li>
-            <li>☐ Review Tylona's "do not fight" status</li>
-            <li>☐ Consider what Daask reinforcements might arrive</li>
-            <li>☐ Think about Session 4 hooks based on convergence choices</li>
-        </ul>
-    </div>
-
-    <div class="front-box">
-        <h3>Potential Session Outcomes</h3>
-        
-        <p><strong>Best Case:</strong></p>
-        <ul>
-            <li>Aegis extracts intel from Veyra without major injury</li>
-            <li>Ark resists Tylona's siphon, kicks her out</li>
-            <li>Flux synthesizes antidote efficiently (Dolor takes minimal damage)</li>
-            <li>Party regroups with resources and information</li>
-        </ul>
-        
-        <p><strong>Likely Case:</strong></p>
-        <ul>
-            <li>Aegis wounded but gets Veyra's warning</li>
-            <li>Ark either resists or gets mapped (50/50 on save)</li>
-            <li>Dolor transcends pain (high rolls create Barker-esque horror)</li>
-            <li>Party converges confused, wounded, with incomplete intel</li>
-        </ul>
-        
-        <p><strong>Worst Case:</strong></p>
-        <ul>
-            <li>Aegis crashes through skylight, seriously wounded</li>
-            <li>Ark fully mapped by Tylona (disadvantage on saves for 24hr)</li>
-            <li>Flux's synthesis fails/explodes OR Dolor nearly dies from donations</li>
-            <li>Party fractures over Dolor/Veyra trust issues</li>
-        </ul>
-        
-        <p><strong>Chaos Case (Party Gets Creative):</strong></p>
-        <ul>
-            <li>Attacks Tylona (she defends and leaves, party learns she's terrifying)</li>
-            <li>Immediately hunts Vesha (premature boss fight at Rose of Shae Lias)</li>
-            <li>Tries to contact Veyra (she responds cryptically via Dolor's confusion)</li>
-            <li>Stays split / doesn't converge (Daask/Riedrans exploit this)</li>
-        </ul>
-    </div>
+  function submitChoice() {
+    if (!selected) return;
+    const dest = OUTCOME_PAGES[selected];
+    if (dest) window.location.href = dest;
+  }
+</script>
 
 </body>
 </html>
